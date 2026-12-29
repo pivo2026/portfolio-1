@@ -7,12 +7,30 @@
    Pas de dépendance externe.
    ============================================================ */
 
+/* NUMÉRO WHATSAPP : à renseigner ici, une seule fois, au format
+   international (indicatif du pays compris). Tant qu'il est vide,
+   les liens des offres ouvrent un email à la place. */
+const WHATSAPP_NUMBER = '+237 697387759';
+
 document.addEventListener('DOMContentLoaded', () => {
+  initWhatsAppLinks();
   initMobileMenu();
   initScrollReveal();
   initThread();
   document.getElementById('year').textContent = new Date().getFullYear();
 });
+
+/* Chaque offre ouvre WhatsApp avec le message de son attribut data-whatsapp. */
+function initWhatsAppLinks() {
+  const number = WHATSAPP_NUMBER.replace(/\D/g, '');
+  if (!number) return;
+
+  document.querySelectorAll('[data-whatsapp]').forEach(link => {
+    link.href = 'https://wa.me/' + number + '?text=' + encodeURIComponent(link.dataset.whatsapp);
+    link.target = '_blank';
+    link.rel = 'noopener';
+  });
+}
 
 function initMobileMenu() {
   const toggle = document.getElementById('menu-toggle');
